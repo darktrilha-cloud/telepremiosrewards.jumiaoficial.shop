@@ -1,0 +1,11 @@
+/* Single-page layout; only the active panel occupies layout or focus. */
+[hidden]{display:none!important}
+.flow-screen{display:flex;flex-direction:column;min-height:480px}
+.flow-panel{flex:1;display:flex;flex-direction:column;animation:panel-in .2s ease-out both}
+.flow-panel>div{flex:1}
+.flow-panel[data-panel="cadastro"]>div>div{padding-block:28px!important}
+.flow-panel[data-panel="video-obrigatorio"]>div{padding-top:28px}
+.flow-panel h1:focus,.flow-panel h2:focus{outline:none}
+@keyframes panel-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.flow-screen{min-height:390px}.flow-panel[data-panel="cadastro"]>div>div{padding-block:20px!important}}
+@media(prefers-reduced-motion:reduce){.flow-panel{animation:none}}
